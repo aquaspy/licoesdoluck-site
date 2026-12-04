@@ -1,0 +1,149 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Upload to Bunny and purge cache
+    runs-on: ubuntu-latest
+    env:
+      BUNNY_STORAGE_PASSWORD: ${{ secrets.BUNNY_STORAGE_PASSWORD }}
+      BUNNY_API_KEY: ${{ secrets.BUNNY_API_KEY }}
+      BUNNY_STORAGE_ENDPOINT_VAR: ${{ vars.BUNNY_STORAGE_ENDPOINT }}
+      BUNNY_STORAGE_ENDPOINT_SECRET: ${{ secrets.BUNNY_STORAGE_ENDPOINT }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Upload site files and purge cache
+        run: |
+          set -euo pipefail
+
+          if [ -z "${BUNNY_STORAGE_PASSWORD:-}" ] || [ -z "${BUNNY_API_KEY:-}" ]; then
+            echo "NOTICE: secrets missing, skipped"
+            echo "BUNNY_STORAGE_PASSWORD and/or BUNNY_API_KEY are not set."
+            echo "Nothing was uploaded and the pull zone cache was not purged."
+            echo "Add those repository secrets to publish on the next push to main."
+            echo "Optional: set BUNNY_STORAGE_ENDPOINT (repository variable or secret). Default is storage.bunnycdn.com."
+            exit 0
+          fi
+
+          endpoint="${BUNNY_STORAGE_ENDPOINT_VAR:-}"
+          if [ -z "$endpoint" ]; then
+            endpoint="${BUNNY_STORAGE_ENDPOINT_SECRET:-}"
+          fi
+          if [ -z "$endpoint" ]; then
+            endpoint="storage.bunnycdn.com"
+          fi
+          endpoint="${endpoint#https://}"
+          endpoint="${endpoint#http://}"
+          endpoint="${endpoint%/}"
+
+          is_site_file() {
+            local rel="$1"
+            local base part
+            base="${rel##*/}"
+            case "$base" in
+              README.md|GUIA-MUSE.md|AGENTS.md) return 1 ;;
+            esac
+            local IFS=/
+            for part in $rel; do
+              case "$part" in
+                .*) return 1 ;;
+              esac
+            done
+            return 0
+          }
+
+          mime_for() {
+            case "$1" in
+              *.html) printf '%s' 'text/html; charset=utf-8' ;;
+              *.css) printf '%s' 'text/css; charset=utf-8' ;;
+              *.js) printf '%s' 'application/javascript; charset=utf-8' ;;
+              *.svg) printf '%s' 'image/svg+xml' ;;
+              *.jpg|*.jpeg) printf '%s' 'image/jpeg' ;;
+              *.png) printf '%s' 'image/png' ;;
+              *.webp) printf '%s' 'image/webp' ;;
+              *.gif) printf '%s' 'image/gif' ;;
+              *.ico) printf '%s' 'image/x-icon' ;;
+              *.json) printf '%s' 'application/json' ;;
+              *.xml) printf '%s' 'application/xml' ;;
+              *.txt) printf '%s' 'text/plain; charset=utf-8' ;;
+              *.woff) printf '%s' 'font/woff' ;;
+              *.woff2) printf '%s' 'font/woff2' ;;
+              *) printf '%s' 'application/octet-stream' ;;
+            esac
+          }
+
+          uploaded=0
+
+          while IFS= read -r -d '' path; do
+            rel="${path#./}"
+            if ! is_site_file "$rel"; then
+              continue
+            fi
+            mime="$(mime_for "$rel")"
+            enc_rel="${rel// /%20}"
+            url="https://${endpoint}/sitesm/${enc_rel}"
+            body="$(mktemp)"
+            echo "Uploading ${rel}"
+            code="$(curl -sS -o "$body" -w "%{http_code}" \
+              -X PUT \
+              --data-binary @"$path" \
+              -H "AccessKey: ${BUNNY_STORAGE_PASSWORD}" \
+              -H "Content-Type: ${mime}" \
+              "$url")" || {
+                echo "curl failed while uploading ${rel}"
+                rm -f "$body"
+                exit 1
+              }
+            if [ "${code#2}" = "$code" ]; then
+              echo "Upload failed for ${rel}: HTTP ${code}"
+              cat "$body"
+              rm -f "$body"
+              exit 1
+            fi
+            rm -f "$body"
+            uploaded=$((uploaded + 1))
+          done < <(find . -type f -print0)
+
+          if [ "$uploaded" -eq 0 ]; then
+            echo "No site files found to upload."
+            exit 1
+          fi
+
+          echo "Uploaded ${uploaded} file(s). Purging pull zone 6412563."
+          body="$(mktemp)"
+          code="$(curl -sS -o "$body" -w "%{http_code}" \
+            -X POST \
+            -H "AccessKey: ${BUNNY_API_KEY}" \
+            "https://api.bunny.net/pullzone/6412563/purgeCache")" || {
+              echo "curl failed while purging the pull zone cache"
+              rm -f "$body"
+              exit 1
+            }
+          if [ "${code#2}" = "$code" ]; then
+            echo "Purge failed: HTTP ${code}"
+            cat "$body"
+            rm -f "$body"
+            exit 1
+          fi
+          rm -f "$body"
+
+          echo "Checking https://licoesdoluck.com/"
+          home="$(curl -sS -o /dev/null -w "%{http_code}" "https://licoesdoluck.com/")" || {
+            echo "curl failed while checking the homepage"
+            exit 1
+          }
+          if [ "$home" != "200" ]; then
+            echo "Homepage check failed: HTTP ${home}"
+            exit 1
+          fi
+          echo "Homepage returned 200."
