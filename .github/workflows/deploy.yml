@@ -51,7 +51,7 @@ jobs:
             local base part
             base="${rel##*/}"
             case "$base" in
-              README.md|GUIA-MUSE.md|AGENTS.md) return 1 ;;
+              README.md|GUIA-MUSE.md|AGENTS.md|PEDIDOS.md) return 1 ;;
             esac
             local IFS=/
             for part in $rel; do

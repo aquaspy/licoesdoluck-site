@@ -17,8 +17,9 @@ Se o log do workflow disser `secrets missing, skipped`, nada foi publicado. Avis
 - `js/checkout.js` — o script que abre o pagamento dos produtos digitais.
 - `favicon.svg` — o ícone da aba do navegador.
 - `assets/` — as imagens: capa, aquarelas dos capítulos, fotos do Luck e da Sheryll, cartões de Natal e fundos.
+- `PEDIDOS.md` — fila de pedidos para o backend (preço cobrado, produto novo, arquivo para entregar). O bot Liçõesluck lê todo dia. Não aparece no site.
 
-Os arquivos `README.md`, `AGENTS.md`, `GUIA-MUSE.md` e a pasta `.github/` ficam só no repositório. Não aparecem no site.
+Os arquivos `README.md`, `AGENTS.md`, `GUIA-MUSE.md`, `PEDIDOS.md` e a pasta `.github/` ficam só no repositório. Não aparecem no site.
 
 As fontes (Fraunces, Outfit, Source Serif 4) vêm do Google Fonts.
 
@@ -47,11 +48,15 @@ Preços cobrados hoje:
 - Combo e-book + áudio: **R$ 39,90**
 - Livro físico, no Mercado Livre: **R$ 35,90**
 
-Se quiser um preço cobrado diferente, avise o Augusto para ele atualizar a API.
+Se quiser um preço cobrado diferente, ou qualquer coisa na API, escreva o pedido em [PEDIDOS.md](PEDIDOS.md), na seção **Abertos**.
+
+Este repositório é público. Nunca faça commit de arquivo pago (PDF, áudio). Coloque um link privado em `PEDIDOS.md`.
 
 ## Checkout e botões de compra
 
 O `js/checkout.js` e os botões de compra (`data-checkout`, `data-sku`) chamam a API, que abre o Mercado Pago. Depois de mudar esses arquivos ou botões, teste: coloque um e-mail, clique em comprar e veja se o Mercado Pago abre.
+
+Se o produto ainda não existe na API, deixe o botão desativado com o texto **Em breve** e sem `data-checkout`. O pedido fica em `PEDIDOS.md`.
 
 O livro físico é vendido pelo anúncio do Mercado Livre (links com `data-ml`).
 
