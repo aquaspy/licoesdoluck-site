@@ -4,7 +4,7 @@ Código da página estática [licoesdoluck.com](https://licoesdoluck.com/), do l
 
 Cada push na branch `main` dispara o workflow `.github/workflows/deploy.yml`. Ele envia os arquivos do site para a zona Bunny Storage `sitesm` (só upload, sem apagar nada no remoto) e em seguida limpa o cache da pull zone `6412563`. A página pública deve atualizar em cerca de 1 minuto. Acompanhe na aba Actions.
 
-O workflow sobe só os arquivos do site. Ficam de fora `.github/`, `README.md`, `GUIA-MUSE.md`, `AGENTS.md` e qualquer arquivo ou pasta cujo nome começa com ponto.
+O workflow sobe só os arquivos do site. Ficam de fora `.github/`, `README.md`, `GUIA-MUSE.md`, `AGENTS.md`, `PEDIDOS.md` e qualquer arquivo ou pasta cujo nome começa com ponto.
 
 Quem for editar textos ou imagens deve ler [GUIA-MUSE.md](GUIA-MUSE.md) antes.
 
