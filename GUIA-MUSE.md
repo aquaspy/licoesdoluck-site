@@ -47,6 +47,8 @@ Preços cobrados hoje:
 - Audiolivro: **R$ 29,90**
 - Combo e-book + áudio: **R$ 39,90**
 - Livro físico, no Mercado Livre: **R$ 35,90**
+- Baralho Terapêutico do Luck: **R$ 9,99**
+- Ebook em inglês: **R$ 45,90**
 
 Se quiser um preço cobrado diferente, ou qualquer coisa na API, escreva o pedido em [PEDIDOS.md](PEDIDOS.md), na seção **Abertos**.
 

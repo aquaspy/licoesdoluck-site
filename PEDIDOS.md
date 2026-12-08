@@ -16,4 +16,6 @@ Detalhes: sku `exemplo`, preço R$ 10,00. Link privado do arquivo: https://drive
 
 ## Feitos
 
-### 2026-12-08 — Baralho Terapêutico do Luck: arquivo recebido, produto sendo criado no backend por R$ 9,99; o botão volta a funcionar quando o backend for publicado.
+### 2026-12-08 — Baralho Terapêutico do Luck: à venda. Produto sku `baralho` por R$ 9,99, com o botão de compra no site.
+
+### 2026-12-08 — Ebook em inglês: produto ebook-en criado por R$ 45,90 (≈ US$ 8), botão no site.
