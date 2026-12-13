@@ -4,6 +4,12 @@ O bot Liçõesluck lê este arquivo todo dia. Ele aplica o que está em **Aberto
 
 ## Abertos
 
+### 2026-12-13 — Ebook em inglês: baixar o preço cobrado para US$ 5,00
+
+O que precisa: mudar o preço cobrado do produto `ebook-en` no backend (API / Mercado Pago) para o equivalente a US$ 5,00.
+
+Detalhes: a Sheryll baixou o preço do ebook em inglês na Amazon para US$ 5,00 e pediu para o site mostrar US$ 5,00 — a página já foi atualizada. O valor cobrado hoje ainda é R$ 45,90 (≈ US$ 8). Por favor, ajustar o valor cobrado para o equivalente a US$ 5,00 e avisar quando estiver feito, para o preço da página e o da cobrança não ficarem diferentes.
+
 <!--
 Exemplo de pedido (não é real):
 
