@@ -10,6 +10,8 @@ O que precisa: mudar o preço cobrado do produto `ebook-en` no backend (API / Me
 
 Detalhes: a Sheryll baixou o preço do ebook em inglês na Amazon para US$ 5,00 e pediu para o site mostrar US$ 5,00 — a página já foi atualizada. O valor cobrado hoje ainda é R$ 45,90 (≈ US$ 8). Por favor, ajustar o valor cobrado para o equivalente a US$ 5,00 e avisar quando estiver feito, para o preço da página e o da cobrança não ficarem diferentes.
 
+**Pergunta (bot, 2026-12-14):** Qual valor exato em reais devo cobrar? Antes era R$ 45,90 (≈ US$ 8); US$ 5,00 daria cerca de R$ 28,70 pela mesma conversão. Confirme o valor (ex.: R$ 28,90). Além disso, o ebook-en está pausado no site por causa do KDP Select — devo reativar o botão junto com a mudança de preço?
+
 <!--
 Exemplo de pedido (não é real):
 
