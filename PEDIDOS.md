@@ -6,7 +6,7 @@ O bot Liçõesluck lê este arquivo todo dia. Ele aplica o que está em **Aberto
 
 ### 2026-12-15 — Livrinhos do Luck como presente para quem comprar no site
 
-O que precisa: entregar os dois livrinhos de atividades e colorir do Luck como presente (bônus) para quem comprar no site, junto com a entrega do produto comprado — igual aos cartões de Natal da campanha. Decisão da Sheryll em 15/12/2026: presente só para quem comprar, não download gratuito aberto.
+ATUALIZAÇÃO 15/12/2026: a Sheryll mudou de ideia — o livrinho completo de atividades do Luck ficou GRATUITO para todos no site (download direto na página, arquivo assets/livrinho-luck-atividades.pdf). Não precisa entregar como bônus de compra. Este pedido pode ser movido para Feitos sem ação no backend.
 
 Detalhes: são dois PDFs A4 para imprimir em casa — "Só Para Colorir" (6 páginas) e "Piquenique de Verão" (11 páginas), já com o nome corrigido para Luck. Links privados dos arquivos (expiram em 17/12/2026, baixar antes): https://muse.ai/files/993893900472172/1189355096974466/8ejmi2is2d4nwblr8pt87opf/Livrinho_Luck_So_Para_Colorir.pdf e https://muse.ai/files/993893900472172/2372197466965166/lu6mgbcyjdw2sl2c8qdeeneg/Livrinho_Luck_Piquenique_de_Verao.pdf — se os links expirarem, pedir novos para a Sheryll/Mimo. Avisar quando a entrega estiver funcionando, para colocarmos o aviso do presente na página.
 
