@@ -4,12 +4,6 @@ O bot Liçõesluck lê este arquivo todo dia. Ele aplica o que está em **Aberto
 
 ## Abertos
 
-### 2026-12-13 — Ebook em inglês: baixar o preço cobrado para US$ 5,00
-
-O que precisa: mudar o preço cobrado do produto `ebook-en` no backend (API / Mercado Pago) para o equivalente a US$ 5,00.
-
-Detalhes: a Sheryll baixou o preço do ebook em inglês na Amazon para US$ 5,00 e pediu para o site mostrar US$ 5,00 — a página já foi atualizada. O valor cobrado hoje ainda é R$ 45,90 (≈ US$ 8). Por favor, ajustar o valor cobrado para o equivalente a US$ 5,00 e avisar quando estiver feito, para o preço da página e o da cobrança não ficarem diferentes.
-
 <!--
 Exemplo de pedido (não é real):
 
@@ -21,6 +15,8 @@ Detalhes: sku `exemplo`, preço R$ 10,00. Link privado do arquivo: https://drive
 -->
 
 ## Feitos
+
+### 2026-12-18 — Ebook em inglês: preço cobrado baixado para R$ 28,90 (US$ 5,00). Pedido original de 2026-12-13. Aplicado no products.yaml de produção (ebook-en 4590→2890 centavos) e verificado em 18/12: POST /checkout com sku `ebook-en` retorna link do Mercado Pago com total R$ 28,90. O espelho no repo aquaspy/licoesdoluck-api (config/products.yaml) já estava em 2890 desde 14/12. Botão do ebook-en segue pausado no site (KDP Select), como antes.
 
 ### 2026-12-15 — Livrinhos do Luck como presente para quem comprar no site. Cancelado pela Sheryll em 15/12/2026: o livrinho de atividades do Luck ficou gratuito para todos no site (download direto, assets/livrinho-luck-atividades.pdf), sem entrega no backend. Em 2026-12-16 conferido: o download grátis está no ar e o PDF abre (12 páginas).
 
